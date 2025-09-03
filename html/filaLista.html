@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <title>Sistema de Adopción de Mascotas</title>
+        <link rel="stylesheet" href="../css/filaLista.css">
+    </head>
+    <body>
+        <div class="tituloF">
+            <h2>Datos de Aviso de Adopción</h2>
+            <div class="botonesF">
+                <button id="volverLista">Lista Adopciones</button>
+                <button id="volverHome">Inicio</button>
+            </div> 
+        </div>
+        <div class="tablaCont">
+            <table class="tabla">
+                <thead>
+                    <tr id=>
+                        <th>Fecha de Publicación</th>
+                        <th>Fecha de Entrega</th>
+                        <th>Comuna</th>
+                        <th>Sector</th>
+                        <th>Cantidad, Tipo y Edad</th>
+                        <th>Nombre Contacto</th>
+                        <th>Total Fotos</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr id="fila2">
+                        <td>2025/08/17 <br>23:08 </td>
+                        <td>2025/08/19</td>
+                        <td>Ñunoa</td>
+                        <td>Estadio Nacional</td>
+                        <td>1 Gato <br>5 Meses </td>
+                        <td>Taylow Swift</td>
+                        <td>3 Fotos</td>
+                    </tr>
+            </table>
+        </div>
+        <div class="bloqueImg">
+            <img src="../pics/gato4.jpg" id="pic1" style="width: 240px; height: 320px;">
+            <img src="../pics/gato5.jpg" id="pic2" style="width: 240px; height: 320px;">
+            <img src="../pics/gato6.jpg" id="pic3" style="width: 240px; height: 320px;">
+        </div>
+
+        <div>
+            <dialog id="popPic1">
+                <img src="../pics/gato4.jpg" id="Pic1" style="width: 600px; height: 800px;">
+                <button id="cerrar1">Cerrar</button>
+            </dialog>
+        </div>
+        <div>
+            <dialog id="popPic2">
+                <img src="../pics/gato5.jpg" id="Pic2" style="width: 600px; height: 800px;">
+                <button id="cerrar2">Cerrar</button>
+            </dialog>
+        </div>
+        <div>
+            <dialog id="popPic3">
+                <img src="../pics/gato6.jpg" id="Pic3" style="width: 600px; height: 800px;">
+                <button id="cerrar3">Cerrar</button>
+            </dialog>
+        </div>
+        
+        <script src="../javascript/filaLista.js"></script>
+    </body>
+</html>
