@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
     <head>
+        <meta charset="UTF-8">
         <title>Sistema de Adopción de Mascotas</title>
         <link rel="stylesheet" href="../css/avisoAdop.css">
     </head>
@@ -17,7 +18,7 @@
                 <h4>¿Donde vio al animalito?</h4>
                 <div class="select">
                     <label for="region">Región:</label>
-                    <select id="region"name="region">
+                    <select id="region" name="region">
                         <option value="">--Selecciona--</option>
                     </select>
                 </div> <br>
@@ -47,7 +48,7 @@
                     <input type="tel" id="cell" name="cell">
                 </div> <br>
                 <div class="checkbox">
-                    <label for="contactar">Contactar por:</label>
+                    <label>Contactar por:</label>
                     <div>
                         <label><input type="checkbox" name="wsp" value="wsp"> WhatsApp</label>
                         <input type="text" class="hidden" placeholder="Ingresa tu Usuario..."> <br>
@@ -130,7 +131,7 @@
             </dialog>
         </div>
         
-        <script lang="javascript" src="../javascript/avisoAdop.js"></script>
+        <script src="../javascript/avisoAdop.js"></script>
         <script src="../javascript/region_comuna.js"></script>
     </body>
 </html>
