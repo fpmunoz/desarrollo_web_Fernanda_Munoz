@@ -273,4 +273,16 @@ document.addEventListener("DOMContentLoaded", () => {
     const minutos = String(ahora.getMinutes()).padStart(2, '0');
 
     fechaInput.value = `${anno}-${mes}-${dia}T${hora}:${minutos}`;
+    fechaInput.value = fechaMinima;
+    fechaInput.min = fechaMinima;
+    fechaInput.addEventListener("input", () => {
+        if (fechaInput.value < fechaMinima) {
+            fechaInput.value = fechaMinima;
+        }
+    });
+    fechaInput.addEventListener("change", () => {
+        if (fechaInput.value < fechaMinima) {
+            fechaInput.value = fechaMinima;
+        }
+    });
 });

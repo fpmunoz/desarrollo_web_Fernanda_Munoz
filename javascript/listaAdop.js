@@ -3,7 +3,11 @@ for (let i=1; i <= 5; i++){
 
     if (filaI){
         filaI.addEventListener("click", () => {
-            window.location.href="filaLista.html"
+            if (i===2){
+                window.location.href="filaLista.html"
+            } else {
+                window.location.href="error.html"
+            }
         })
     }
 }
