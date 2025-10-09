@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <title>Sistema de Adopción de Mascotas</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/listaAdop.css')}}">
+    </head>
+    <body>
+        <div class="tituloL">
+            <h2>Listado de Adopciones</h2>
+        </div>
+        <div class="tablaCont">
+            <table class="tabla">
+                <thead>
+                    <tr>
+                        <th>Fecha de Publicación</th>
+                        <th>Fecha de Entrega</th>
+                        <th>Comuna</th>
+                        <th>Sector</th>
+                        <th>Cantidad, Tipo y Edad</th>
+                        <th>Nombre Contacto</th>
+                        <th>Total Fotos</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for aviso in avisos %}
+                    <tr class="fila-clickeable" data-aviso-id="{{ aviso.id }}">
+                        <td>{{ aviso.fechaIng|safe }}</td>
+                        <td>{{ aviso.fechaPub|safe }}</td>
+                        <td>{{ aviso.comuna }}</td>
+                        <td>{{ aviso.sector }}</td>
+                        <td>{{ aviso.mascota_info|safe }}</td>
+                        <td>{{ aviso.nombre }}</td>
+                        <td>{{ aviso.totFotos }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+
+        <div class="pages">
+            {% if paginas %}
+                <div class="paginas">
+                    {% if current_page > 1 %}
+                        <a href="{{ url_for('listaAdop', page=current_page-1) }}" class="btn-paginacion">← Anterior</a>
+                    {% else%}
+                        <span class="btn-paginacion disabled">← Anterior</span>
+                    {% endif %}
+
+                    <div class="numeros-pagina">
+                        {% for page_num in range(1, paginas.totalPages + 1) %}
+                            {% if page_num == current_page %}
+                                <span class="pagina-actual">{{ page_num }}</span>
+                            {% else %}
+                                <a href="{{ url_for('listaAdop', page=page_num) }}" class="pagina">{{ page_num }}</a>
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+
+                    {% if current_page < paginas.totalPages %}
+                        <a href="{{ url_for('listaAdop', page=current_page+1) }}" class="btn-paginacion">Siguiente →</a>
+                    {% else %}
+                        <span class="btn-paginacion disabled">Siguiente →</span>
+                    {% endif %}
+                </div>
+
+                <div class="info-paginacion">
+                    Página {{ current_page }} de {{ paginas.totalPages }} 
+                    (Total: {{ paginas.totalAvisos }} avisos)
+                </div>
+            {% endif %}
+        </div>
+        
+        <script src="{{ url_for('static', filename='javascript/listaAdop.js') }}"></script>
+    </body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <title>Sistema de Adopción de Mascotas</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/detallesAdop.css')}}">
+    </head>
+    <body>
+        <div class="tituloF">
+            <h2>Datos de Aviso de Adopción</h2>
+            <div class="botonesF">
+                <button id="volverLista">Lista Adopciones</button>
+                <button id="volverHome">Inicio</button>
+            </div> 
+        </div>
+        <div class="tablaCont">
+            <table class="tabla">
+                <thead>
+                    <tr>
+                        <th>Fecha de Publicación</th>
+                        <th>Fecha de Entrega</th>
+                        <th>Comuna</th>
+                        <th>Sector</th>
+                        <th>Cantidad, Tipo y Edad</th>
+                        <th>Nombre Contacto</th>
+                        <th>Email Contacto</th>
+                        <th>Total Fotos</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>{{ aviso.fechaIng|safe }}</td>
+                        <td>{{ aviso.fechaPub|safe }}</td>
+                        <td>{{ aviso.comuna }}</td>
+                        <td>{{ aviso.sector }}</td>
+                        <td>{{ aviso.mascota_info|safe }}</td>
+                        <td>{{ aviso.nombre }}</td>
+                        <td>{{ aviso.correo }}</td>
+                        <td>{{ aviso.totFotos }}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="bloqueInfo">
+            <h3>Información Adicional </h3>
+            <p><strong>Celular: </strong> {{ aviso.celular }} </p>
+            <p><strong>Descripción: </strong> {{ aviso.descripcion }} </p>
+            
+            {% if aviso.contactos %}
+            <p><strong>Medios de contacto: </strong></p>
+            <ul>
+                {% for contacto in aviso.contactos %}
+                <li>{{ contacto.nombre }}: {{ contacto.identificador }} </li>
+                {% endfor %}
+            </ul>
+            {% endif %}
+        </div>
+
+        <div class="bloqueImg">
+            {% for foto in fotos %}
+            <img src="{{ url_for('static', filename='uploads/' + foto.ruta_archivo) }}" 
+                 class="foto-miniatura" 
+                 data-foto-index="{{ loop.index0 }}"
+                 style="width: 240px; height: 320px; cursor: pointer;" 
+                 alt="Foto mascota">
+            {% endfor %}
+        </div>
+
+        {% for foto in fotos %}
+        <dialog id="popPic{{ loop.index }}">
+            <img src="{{ url_for('static', filename='uploads/' + foto.ruta_archivo) }}" 
+                 style="width: 600px; height: 800px;" 
+                 alt="Foto ampliada">
+            <button class="cerrar-popup" data-popup="popPic{{ loop.index }}">Cerrar</button>
+        </dialog>
+        {% endfor %}
+        
+        <script src="{{ url_for('static', filename='javascript/detallesAdop.js') }}"></script>
+    </body>
+</html>

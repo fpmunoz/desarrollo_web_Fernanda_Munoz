@@ -1,0 +1,122 @@
+:root {
+    --background-color: #efe7dc; 
+}
+
+body {
+    background-color: var(--background-color);
+}
+
+/*HEADLINER*/
+.tituloL {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #5095B0;
+    border-radius: .25em;
+    margin: 1em 1em 2em 1em;
+}
+
+.tituloL h2 {
+    color: var(--background-color);
+}
+
+
+/*TABLA*/
+.tablaCont{
+    justify-content: center;
+    border-radius: .15em;
+    margin: 2rem auto;
+    width: fit-content;
+}
+
+.tabla {
+    justify-content: center;
+    border-collapse: collapse;
+    border: 2px solid #35352D;
+    border-radius: .15em;
+}
+
+.tabla thead{
+    background-color: #AAB97E;
+}
+
+.tabla th{
+    color: #35352D;
+    padding: 1rem;
+    text-align: center;
+    border: 2px solid #35352D;
+}
+
+.tabla td{
+    padding: 1rem;
+    text-align: center;
+    border: 2px solid #35352D;
+}
+
+
+
+/*PAGINAS*/
+.pages {
+    margin: 25px 0;
+    text-align: center;
+}
+
+.paginas {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.btn-paginacion {
+    padding: 8px 16px;
+    background-color: rgb(96, 181, 96);
+    color: white;
+    text-decoration: none;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.btn-paginacion:hover {
+    background-color: forestgreen;
+}
+
+.btn-paginacion.disabled {
+    background-color: #e4d4be; 
+    cursor: not-allowed;
+}
+
+.numeros-pagina {
+    display: flex;
+    gap: 5px;
+}
+
+.pagina, .pagina-actual {
+    padding: 8px 12px;
+    border-radius: 4px;
+    text-decoration: none;
+}
+
+.pagina {
+    background-color: rgb(248, 204, 198);
+    color: indianred;
+    border: 1px solid rgb(248, 204, 198);
+}
+
+.pagina:hover {
+    background-color: #efe7dc; 
+}
+
+.pagina-actual {
+    background-color: salmon;
+    color: white;
+    border: 1px solid salmon;
+}
+
+.info-paginacion {
+    color: indianred;
+    font-size: 14px;
+}

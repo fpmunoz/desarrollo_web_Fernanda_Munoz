@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <title>Sistema de Adopción de Mascotas</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/portada.css')}}">
+    </head>
+    <body>
+        <div class="titulo">
+            <h1>¡Bienvenido al Registro de Mascotas para Adopción!</h1>
+        </div>
+        <div class="menu">
+            <a class="menuPage" href="{{ url_for('avisoAdop') }}">Agregar Aviso de Adopción</a>
+            <a class="menuPage" href="{{ url_for('listaAdop') }}">Ver Listado de Adopciones</a>
+            <a class="menuPage" href="{{ url_for('estadistica') }}">Estadisticas</a>
+        </div>
+        <div class="tablaCont">
+            <h3>Revisa estos últimos Avisos!!</h3>
+            <table class="tabla">
+                <thead>
+                    <tr>
+                        <th>Fecha de Publicación</th>
+                        <th>Comuna</th>
+                        <th>Sector</th>
+                        <th>Cantidad, Tipo y Edad</th>
+                        <th>Fotitos</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for aviso in avisos %}
+                    <tr>
+                        <td>{{ aviso.fecha|safe }}</td>
+                        <td>{{ aviso.comuna }}</td>
+                        <td>{{ aviso.sector }}</td>
+                        <td>{{ aviso.mascota_info|safe }}</td>
+                        <td><img src="{{ aviso.foto }}" width="125" alt=""></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </body>
+</html>
