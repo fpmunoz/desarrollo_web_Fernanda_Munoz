@@ -1,6 +1,6 @@
-from sqlalchemy import create_engine, Column, Integer, BigInteger, String, ForeignKey, DateTime, Text, Enum
+from sqlalchemy import create_engine, Column, Integer, BigInteger, String, ForeignKey, DateTime, Text, Enum, func
 from sqlalchemy.orm import sessionmaker, declarative_base, relationship
-from datetime import datetime
+from datetime import datetime, timedelta
 
 
 DB_NAME = "tarea2"
@@ -47,6 +47,7 @@ class AvisoAdopcion(Base):
     comuna = relationship("Comuna", back_populates="avisos")
     contactos = relationship("ContactoAviso", back_populates="aviso")
     fotos = relationship("FotoAviso", back_populates="aviso")
+    #comentarios = relationship("Comentario", back_populates="aviso")
 
 
 class Region(Base):
@@ -91,6 +92,18 @@ class FotoAviso(Base):
     aviso = relationship("AvisoAdopcion",  back_populates="fotos", foreign_keys=[actividad_id])
 
 
+class Comentario(Base):
+    __tablename__ = 'comentario'
+
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    nombre = Column(String(80), nullable=False)
+    texto = Column(String(300), nullable=False)
+    fecha = Column(DateTime, default=datetime.now, nullable=False)
+    aviso_id = Column(Integer, ForeignKey('aviso_adopcion.id'), nullable=False)
+
+    #aviso = relationship("AvisoAdopcion", back_populates="comentarios")
+
+
 
 #-----------------------------------------
 
@@ -121,6 +134,72 @@ def getComuna_by_Region(region_id):
     comunas = session.query(Comuna).filter_by(region_id=region_id).order_by(Comuna.nombre).all()
     session.close()
     return comunas
+
+def getAvisos_por_dia():
+    session = SessionLocal()
+    today = datetime.now().date()
+    month = today - timedelta(days=30)
+
+    dias = []
+    diaActual = month
+    while diaActual <= today:
+        dias.append(diaActual)
+        diaActual += timedelta(days=1)
+    
+    avisosXdia = session.query(
+        func.date(AvisoAdopcion.fecha_ingreso).label("fecha"), 
+        func.count(AvisoAdopcion.id).label("total")).filter(AvisoAdopcion.fecha_ingreso >= month).group_by(
+        func.date(AvisoAdopcion.fecha_ingreso)).order_by(func.date(AvisoAdopcion.fecha_ingreso)).all()
+
+    avisosDiarios = {aviso.fecha: aviso.total for aviso in avisosXdia}
+    result = []
+    for date in dias:
+        result.append({"fecha": date.strftime("%Y-%m-%d"), "total": avisosDiarios.get(date, 0)})
+    
+    session.close()
+    return result
+
+def getAvisos_por_tipo():
+    session = SessionLocal()
+    avisosXtipo = session.query(AvisoAdopcion.tipo, func.count(AvisoAdopcion.id)).group_by(AvisoAdopcion.tipo).all()
+
+    session.close()
+    return [{"tipo": tipo, "total": total} for tipo, total in avisosXtipo]
+
+def getAvisos_por_mes():
+    session = SessionLocal()
+    today = datetime.now()
+    meses = []
+
+    for i in range(11, -1, -1):
+        month_date = today - timedelta(days=30*i)
+        meses.append((month_date.year, month_date.month))
+
+    avisosXmes = session.query(
+        func.year(AvisoAdopcion.fecha_ingreso).label("anio"), 
+        func.month(AvisoAdopcion.fecha_ingreso).label("mes"), 
+        AvisoAdopcion.tipo, 
+        func.count(AvisoAdopcion.id).label("total")).filter(AvisoAdopcion.fecha_ingreso >= (today - timedelta(days=365))).group_by(func.year(AvisoAdopcion.fecha_ingreso), 
+        func.month(AvisoAdopcion.fecha_ingreso), 
+        AvisoAdopcion.tipo).order_by(func.year(AvisoAdopcion.fecha_ingreso), 
+        func.month(AvisoAdopcion.fecha_ingreso)).all()
+    
+    avisosMensual = {}
+    for a, m, t, total in avisosXmes:
+        key = f"{a}-{m:02d}"
+        if key not in avisosMensual:
+            avisosMensual[key] = {}
+        avisosMensual[key][t.lower()] = total
+    
+    result = []    
+    for year, month in meses:
+        key = f"{year}-{month:02d}"
+        month_data = avisosMensual.get(key, {})
+        result.append({"anio": year, "mes": month, "tipo": "perro", "total": month_data.get("perro", 0)})
+        result.append({"anio": year, "mes": month, "tipo": "gato", "total": month_data.get("gato", 0)})
+    
+    session.close()
+    return result
 
 
 
@@ -218,6 +297,12 @@ def getTotalAvisos():
     session.close()
     return total
 
+def getComentarios_by_aviso(aviso_id):
+    session = SessionLocal()
+    comment = session.query(Comentario).filter_by(aviso_id=aviso_id).order_by(Comentario.fecha.desc()).all()
+    session.close()
+    return comment
+
 
 
 #-----------------------------------------
@@ -251,3 +336,12 @@ def createContacto(nombre, identificador, actividad_id):
     session.add(newContacto)
     session.commit()
     session.close()
+
+def createComment(nombre, texto, aviso_id):
+    session = SessionLocal()
+    comment = Comentario(nombre=nombre, texto=texto, aviso_id=aviso_id)
+    session.add(comment)
+    session.commit()
+    session.refresh(comment)
+    session.close()
+    return comment  

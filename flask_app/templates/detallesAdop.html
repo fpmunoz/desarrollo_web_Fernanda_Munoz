@@ -75,6 +75,44 @@
             <button class="cerrar-popup" data-popup="popPic{{ loop.index }}">Cerrar</button>
         </dialog>
         {% endfor %}
+
+
+
+        <div class="error" id="errorId"> 
+            {% if error %}{{error}}{% endif %} 
+        </div>
+
+        {% if success %}
+            <div class="success" id="success">{{ success }}</div>
+        {% endif %}
+
+
+        <div class="formComentario">
+            <h3>Agregar Comentario:</h3>
+            <form action="" id="formulario" class="formulario" enctype="multipart/form-data">
+                <div class="input">
+                    <input type="hidden" id="avisoId" value="{{ aviso.id }}">
+                    <label for="nombre">Nombre:</label>
+                    <input type="text" name="nombre" id="nombre" minlength="3" maxlength="80" required>
+                </div> <br>
+
+                <div class="input">
+                    <label for="comment"></label>
+                    <textarea name="comment" id="comment" cols="50" rows="4"></textarea>
+                </div> <br>
+
+                <div>
+                    <button type="button" id="comentar">Agregar Comentario.</button>
+                </div>
+            </form>
+            
+            <h3>Comentarios:</h3>
+            <div id="listaComentarios">
+                <p>Cargando comentarios...</p>
+            </div>
+        </div>
+
+        
         
         <script src="{{ url_for('static', filename='javascript/detallesAdop.js') }}"></script>
     </body>

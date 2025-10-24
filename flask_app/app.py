@@ -188,6 +188,7 @@ def detallesAdop(aviso_id):
         unidad = 'Meses'
     
     aviso_data = {
+        'id': aviso.id,
         'fechaIng': aviso.fecha_ingreso.strftime("%Y/%m/%d<br>%H:%M"),
         'fechaPub': aviso.fecha_entrega.strftime("%Y/%m/%d<br>%H:%M"),
         'comuna': aviso.comuna_nombre,
@@ -205,12 +206,58 @@ def detallesAdop(aviso_id):
     return render_template("detallesAdop.html", aviso=aviso_data, fotos=fotos) 
 
 
+@app.route("/api/comentarios/<int:aviso_id>", methods=['GET'])
+def getComentarios(aviso_id):
+    comments = db.getComentarios_by_aviso(aviso_id)
+    return jsonify([{'id': c.id,
+                     'nombre': c.nombre,
+                     'texto': c.texto,
+                     'fecha': c.fecha.strftime("%d/%m/%Y %H:%M")} for c in comments])
+
+
+@app.route("/api/comentarios", methods=['POST'])
+def postComentarios():
+    info = request.get_json()
+    nombre = info.get('nombre')
+    texto = info.get('texto')
+    aviso_id = info.get('aviso_id')
+
+    if not nombre or not texto:
+        return jsonify({'error': 'Faltan datos'}), 400
+    
+    newComment = db.createComment(nombre, texto, aviso_id)
+    return jsonify({'id': newComment.id,
+                     'nombre': newComment.nombre,
+                     'texto': newComment.texto,
+                     'fecha': newComment.fecha.strftime("%d/%m/%Y %H:%M")}), 201
+
 
 #--------------------------------------
 
 @app.route("/estadistica")
 def estadistica():
     return render_template("estadistica.html")
+
+
+
+#--------------------------------------
+
+@app.route("/linea-stats")
+def lineaStats():
+    stats = db.getAvisos_por_dia()
+    return jsonify(stats)
+
+
+@app.route("/torta-stats")
+def tortaStats():
+    stats = db.getAvisos_por_tipo()
+    return jsonify(stats)
+
+
+@app.route("/barras-stats")
+def barrasStats():
+    stats = db.getAvisos_por_mes()
+    return jsonify(stats)
 
 
 

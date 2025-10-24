@@ -15,17 +15,18 @@
 
         <div class="linea">
             <h3>Avisos de Adopción el último mes.</h3>
-            <img src="{{ url_for('static', filename='pics/linea.png') }}" height="300" alt="Gráfico de Linea">
+            <div id="lineaStats"></div>
         </div>
         <div class="torta">
             <h3>Avisos de Perros y Gatos el último mes.</h3>
-            <img src="{{ url_for('static', filename='pics/torta.png') }}" height="300" alt="Gráfico de Torta">
+            <div id="tortaStats"></div>
         </div>
         <div class="barras">
             <h3>Avisos de Perros y Gatos en 2025.</h3>
-            <img src="{{ url_for('static', filename='pics/barras.png') }}" height="300" alt="Gráfico de Barras">
+            <div id="barrasStats"></div>
         </div>
 
+        <script src="https://code.highcharts.com/highcharts.js"></script>
         <script src="{{ url_for('static', filename='javascript/estadistica.js') }}"></script>
     </body>
 </html>

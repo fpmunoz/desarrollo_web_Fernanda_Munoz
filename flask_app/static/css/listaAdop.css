@@ -53,6 +53,15 @@ body {
     border: 2px solid #35352D;
 }
 
+.tabla tbody tr {
+    transition: background-color 0.3s ease;
+    cursor: pointer;
+}
+
+.tabla tbody tr:hover {
+    background-color: #FFCA8C;
+}
+
 
 
 /*PAGINAS*/
@@ -71,22 +80,26 @@ body {
 
 .btn-paginacion {
     padding: 8px 16px;
-    background-color: rgb(96, 181, 96);
+    background-color: #5D6939;
     color: white;
     text-decoration: none;
     border-radius: 4px;
     border: none;
     cursor: pointer;
     font-size: 14px;
+    transition: all 0.3s ease;
 }
 
 .btn-paginacion:hover {
-    background-color: forestgreen;
+    background-color: #5D6939;
+    transform: translateY(-1px);
 }
 
 .btn-paginacion.disabled {
-    background-color: #e4d4be; 
+    background-color: #cccccc; 
+    color: #666666;
     cursor: not-allowed;
+    transform: none;
 }
 
 .numeros-pagina {
@@ -98,25 +111,28 @@ body {
     padding: 8px 12px;
     border-radius: 4px;
     text-decoration: none;
+    transition: all 0.3s ease;
 }
 
 .pagina {
-    background-color: rgb(248, 204, 198);
-    color: indianred;
-    border: 1px solid rgb(248, 204, 198);
+    background-color: #C0D18E;
+    color: #35352D;;
+    border: 1px solid #C0D18E;
 }
 
 .pagina:hover {
-    background-color: #efe7dc; 
+    background-color: #b8c888; 
+    transform: translateY(-1px);
 }
 
 .pagina-actual {
-    background-color: salmon;
+    background-color: #5D6939;
     color: white;
-    border: 1px solid salmon;
+    border: 1px solid #5D6939;
 }
 
 .info-paginacion {
-    color: indianred;
+    color: #5D6939;
     font-size: 14px;
+    font-weight: bold;
 }

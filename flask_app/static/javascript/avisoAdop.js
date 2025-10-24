@@ -76,7 +76,7 @@ const validarAviso = () =>{
 
 
     let isValid = false;
-    let msg = ""
+    let msg = "";
 
     //DONDE
     if (!validarSelect(regionSelect.value)){
