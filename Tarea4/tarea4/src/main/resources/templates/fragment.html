@@ -1,0 +1,36 @@
+<div th:fragment="tablaProm(avisos, promedios)">
+    <tr th:each="aviso : ${avisos}">
+        <td th:text="${aviso.id}"></td>
+
+        <td th:text="${#temporals.format(aviso.fecha_ingreso, 'dd/MM/yyyy, HH:mm')}"></td>
+
+        <td th:text="${aviso.sector}"></td>
+
+        <td>
+            <span th:text="${aviso.cantidad}"></span><br>
+            <span th:if="${aviso.unidad_medida.toString() == 'a'}"
+                  th:text="${aviso.edad + ' años'}"></span>
+            <span th:unless="${aviso.unidad_medida.toString() == 'a'}"
+                  th:text="${aviso.edad + ' meses'}"></span><br>
+            <span th:text="${#strings.capitalize(aviso.tipo.toString())}"></span>
+        </td>
+
+        <td th:text="${aviso.comuna.nombre}"></td>
+
+        <td>
+            <span th:id="'promedio-' + ${aviso.id}">
+                <span th:if="${promedios.get(aviso.id) == 0}">-</span>
+                <span th:unless="${promedios.get(aviso.id) == 0}"
+                      th:text="${#numbers.formatDecimal(promedios.get(aviso.id), 1, 1)}">
+                </span>
+            </span>
+        </td>
+
+        <td>
+            <button th:onclick="'abrirModal(' + ${aviso.id} + ')'"
+                    class="btn-evaluar">
+                Evaluar
+            </button>
+        </td>
+    </tr>
+</div>

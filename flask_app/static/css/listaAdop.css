@@ -1,0 +1,138 @@
+:root {
+    --background-color: #efe7dc; 
+}
+
+body {
+    background-color: var(--background-color);
+}
+
+/*HEADLINER*/
+.tituloL {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #5095B0;
+    border-radius: .25em;
+    margin: 1em 1em 2em 1em;
+}
+
+.tituloL h2 {
+    color: var(--background-color);
+}
+
+
+/*TABLA*/
+.tablaCont{
+    justify-content: center;
+    border-radius: .15em;
+    margin: 2rem auto;
+    width: fit-content;
+}
+
+.tabla {
+    justify-content: center;
+    border-collapse: collapse;
+    border: 2px solid #35352D;
+    border-radius: .15em;
+}
+
+.tabla thead{
+    background-color: #AAB97E;
+}
+
+.tabla th{
+    color: #35352D;
+    padding: 1rem;
+    text-align: center;
+    border: 2px solid #35352D;
+}
+
+.tabla td{
+    padding: 1rem;
+    text-align: center;
+    border: 2px solid #35352D;
+}
+
+.tabla tbody tr {
+    transition: background-color 0.3s ease;
+    cursor: pointer;
+}
+
+.tabla tbody tr:hover {
+    background-color: #FFCA8C;
+}
+
+
+
+/*PAGINAS*/
+.pages {
+    margin: 25px 0;
+    text-align: center;
+}
+
+.paginas {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.btn-paginacion {
+    padding: 8px 16px;
+    background-color: #5D6939;
+    color: white;
+    text-decoration: none;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.btn-paginacion:hover {
+    background-color: #5D6939;
+    transform: translateY(-1px);
+}
+
+.btn-paginacion.disabled {
+    background-color: #cccccc; 
+    color: #666666;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.numeros-pagina {
+    display: flex;
+    gap: 5px;
+}
+
+.pagina, .pagina-actual {
+    padding: 8px 12px;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.pagina {
+    background-color: #C0D18E;
+    color: #35352D;;
+    border: 1px solid #C0D18E;
+}
+
+.pagina:hover {
+    background-color: #b8c888; 
+    transform: translateY(-1px);
+}
+
+.pagina-actual {
+    background-color: #5D6939;
+    color: white;
+    border: 1px solid #5D6939;
+}
+
+.info-paginacion {
+    color: #5D6939;
+    font-size: 14px;
+    font-weight: bold;
+}
