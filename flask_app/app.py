@@ -47,7 +47,6 @@ def portada():
 #--------------------------------------
 
 @app.route("/avisoAdop", methods=["GET", "POST"])
-
 def avisoAdop():   
     if request.method == "GET":
         regiones = db.getRegiones()

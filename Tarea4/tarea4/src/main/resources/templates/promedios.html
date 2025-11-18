@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <title>Sistema de Adopción de Mascotas</title>
+        <link rel="stylesheet" th:href="@{/css/promedios.css}">
+    </head>
+    <body>
+        <div class="titulo">
+            <h2>Evaluación de Avisos de Adopción</h2>
+        </div>
+        <div class="tablaCont">
+            <table class="tabla">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Fecha de Publicación</th>
+                        <th>Sector</th>
+                        <th>Cantidad, Tipo y Edad</th>
+                        <th>Comuna</th>
+                        <th>Nota</th>
+                        <th>¿Evaluar?</th>
+                    </tr>
+                </thead>
+                <tbody th:replace="fragment :: tablaProm(${avisos}, ${proms})"></tbody>
+            </table>
+        </div>
+
+        <div id="modal-container" class="modal-container">
+            <div class="modal-content">
+                <span class="close-button" onclick="cerrarModal()">&times;</span>
+        
+                <h3>Evaluar Aviso</h3>
+                <p>Evalúa este Aviso (ID: <span id="modal-aviso-id"></span>)</p>
+        
+                <input type="number" id="modal-input-nota" min="1" max="7" placeholder="1-7">
+               
+                <button onclick="agregarNotaModal()" class="btn-enviar">
+                    Enviar Nota
+                </button>
+        
+                <input type="hidden" id="aviso-id-actual" value="">
+            </div>
+        </div>
+
+        <script th:src="@{/js/promedios.js}"></script>
+    </body>
+</html>
